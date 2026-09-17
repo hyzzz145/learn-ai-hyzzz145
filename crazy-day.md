@@ -2,7 +2,7 @@
 ## 这是一个为了完成 test_0 作业 2 而存在的 Markdown
 ### 接下来我将试着弄出作业要求的元素
 - 这是我家的猫咪
-![图片说明](photo\DSC01701.JPG)
+![图片说明](photo/DSC01701.JPG)
 
 - 这是 Github 官网链接
 [Github](https://github.com)
