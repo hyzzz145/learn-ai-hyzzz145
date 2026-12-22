@@ -3,6 +3,7 @@ import csv
 import re
 from bs4 import BeautifulSoup 
 import os
+
 #通过分析福大教务处通知的 url，可以掌握规律，第一个数字代表模块，第二个数字代表内容 id
 #但是这个 id 好像毫无规律，如（14808，14802，14785，14755）
 #我只好一个一个遍历，用 if 判断 id 是否存在
@@ -38,9 +39,16 @@ def scatch(resp_notice:requests.Response,url_id:str)->None:
                             r'<span class="xl_sj_icon">.*?(?P<date>[\d\-]+)</span>.*?'
                             ,re.S)
         #附件正则
-        context_re_2 = re.compile(r'''<a href="(?P<ex_file_link>/system/_content/download.jsp\?urltype=news
-        .DownloadAttachUrl.owner=1744984858&wbfileid=(?P<ex_file_dlnum_id>.*?))" target="_blank">(?P<ex_file_name>.*?)
-        </a>.*?''',re.S)
+        context_re_2 = re.compile(
+        r'<a href="(?P<ex_file_link>/system/_content/download\.jsp'
+        r'\?urltype=news\.DownloadAttachUrl&(?:amp;)?owner=1744984858'
+        r'&(?:amp;)?wbfileid=(?P<ex_file_dlnum_id>\d+))"'
+        r'\s+target="_blank">(?P<ex_file_name>.*?)</a>',
+        re.S
+    )
+        # context_re_2 = re.compile(r'''<a href="(?P<ex_file_link>/system/_content/download.jsp\?urltype=news
+        # .DownloadAttachUrl.owner=1744984858&wbfileid=(?P<ex_file_dlnum_id>.*?))" target="_blank">(?P<ex_file_name>.*?)
+        # </a>.*?''',re.S)
         #遍历通知页正文链接（20个）
         for i in link_context:
             #记录第几个文件
