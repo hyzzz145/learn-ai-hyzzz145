@@ -46,9 +46,7 @@ def scatch(resp_notice:requests.Response,url_id:str)->None:
         r'\s+target="_blank">(?P<ex_file_name>.*?)</a>',
         re.S
     )
-        # context_re_2 = re.compile(r'''<a href="(?P<ex_file_link>/system/_content/download.jsp\?urltype=news
-        # .DownloadAttachUrl.owner=1744984858&wbfileid=(?P<ex_file_dlnum_id>.*?))" target="_blank">(?P<ex_file_name>.*?)
-        # </a>.*?''',re.S)
+
         #遍历通知页正文链接（20个）
         for i in link_context:
             #记录第几个文件

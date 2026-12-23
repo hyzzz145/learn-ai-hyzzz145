@@ -13,8 +13,8 @@ if __name__ == "__main__":
             print("\n「这次先放过你，娜比娅！」")
         elif result == "draw":
             print("\n战斗暂时没有分出胜负，请检查回合上限和战斗逻辑。")
-        else:
-            print("\n主函数尚未完成，请先补全 longmen_vs_nabiya.py。")
+        # else:
+        #     print("\n主函数尚未完成，请先补全 longmen_vs_nabiya.py。")
     except (TypeError, ValueError) as error:
         print("\n程序遇到输入或参数问题。")
         print(f"错误信息：{error}")

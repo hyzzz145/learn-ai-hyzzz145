@@ -6,7 +6,7 @@ from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support.ui import WebDriverWait 
 from selenium.webdriver.support import expected_conditions as EC
 from lxml import etree
-from Grab_html import html_grab
+# from Grab_html import html_grab
 #进入项目文件夹
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 #初始化
