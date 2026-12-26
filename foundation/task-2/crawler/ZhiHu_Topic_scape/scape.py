@@ -74,7 +74,7 @@ drive.refresh()
 element = drive.find_element(By.XPATH,'/html/body/div[3]/div[1]/div/div/div[2]/div/div[1]/div/a[1]')
 hot_topic_url = element.get_attribute('href')
 drive.get(hot_topic_url)
-time.sleep(3)
+time.sleep(1)
 
 #爬取html
 # html = drive.page_source
@@ -210,7 +210,7 @@ for i in range(len(problem)):
         writer.writerow([f"\t{o+1}，{answer[i][o]}"])
     writer.writerow(["\n"])
     print(f"第{i+1}个问题已写入")
-f.close
+f.close()
 
 
 

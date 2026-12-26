@@ -64,7 +64,7 @@ def get_content(programCode:str)->dict:
         # print("响应正文：", repr(resp.text[:1500]))
         json = resp.json()
         #正则匹配领域
-        re_field = re.compile(r'datas\",\"(?P<field>.*?)\"')
+        re_field = re.compile(r'\"(?P<field>.*?)\"')
         field_iter = re_field.finditer(json['techTag'])
         field_list = []
         for i in field_iter:
